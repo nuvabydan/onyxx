@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONYXX — Business Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       ONYXX WEBSITE — EASY EDIT GUIDE
+       ─────────────────────────────────────────────
+       COLORS       → search :root below
+       FONTS        → search font-family below
+       NAV LINKS    → search <nav>
+       HERO TEXT    → search id="home"
+       SERVICES     → search id="about"
+       PORTFOLIO    → search id="portfolio"
+       CONTACT INFO → search id="contact"
+       ============================================= */
+
+    :root {
+      --black:   #000000;
+      --white:   #ffffff;
+      --grey:    #111111;
+      --mid:     #888888;
+      --border:  #222222;
+      --accent:  #ffffff;
+
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body:    'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.7;
+      cursor: crosshair;
+      overflow-x: hidden;
+    }
+
+    /* ─── GRAIN OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 180px;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.35;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--white); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: 0.18em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    /* ─── SECTIONS ─── */
+    section {
+      min-height: 100vh;
+      padding: 0 48px;
+    }
+
+    /* ─── HOME ─── */
+    #home {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding-top: 100px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .home-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 0 60px;
+    }
+
+    .home-tag {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 32px;
+    }
+
+    .home-headline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(72px, 12vw, 160px);
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .home-headline span {
+      display: block;
+    }
+
+    .home-headline .outlined {
+      -webkit-text-stroke: 1.5px var(--white);
+      color: transparent;
+    }
+
+    .home-sub {
+      margin-top: 48px;
+      max-width: 420px;
+      color: var(--mid);
+      font-size: 13px;
+      line-height: 1.8;
+      border-left: 1px solid var(--border);
+      padding-left: 24px;
+    }
+
+    .home-cta {
+      display: inline-block;
+      margin-top: 48px;
+      padding: 14px 36px;
+      border: 1px solid var(--white);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      align-self: flex-start;
+      cursor: crosshair;
+    }
+
+    .home-cta:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .home-ticker {
+      border-top: 1px solid var(--border);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: ticker 22s linear infinite;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .home-line {
+      position: absolute;
+      right: 48px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 60%;
+      background: var(--border);
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      padding-top: 0;
+    }
+
+    .about-left {
+      padding: 100px 60px 100px 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .about-right {
+      padding: 100px 0 100px 60px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--mid);
+    }
+
+    .about-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(40px, 5vw, 72px);
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 40px;
+    }
+
+    .about-body {
+      color: var(--mid);
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 480px;
+    }
+
+    .about-body p + p { margin-top: 20px; }
+
+    .services-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .services-list li {
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .services-list li:first-child { border-top: 1px solid var(--border); }
+
+    .service-num {
+      font-size: 10px;
+      color: var(--mid);
+      padding-top: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    .service-info h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .service-info p {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* ─── PORTFOLIO ─── */
+    #portfolio {
+      border-bottom: 1px solid var(--border);
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .portfolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+
+    .portfolio-heading {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(48px, 7vw, 100px);
+      line-height: 0.88;
+      text-transform: uppercase;
+    }
+
+    .portfolio-note {
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: right;
+      max-width: 200px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .portfolio-card {
+      background: var(--black);
+      padding: 40px 32px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portfolio-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--white);
+      transition: width 0.35s ease;
+    }
+
+    .portfolio-card:hover::after { width: 100%; }
+    .portfolio-card:hover { background: var(--grey); }
+
+    .card-tag {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 20px 0 10px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    .card-arrow {
+      font-size: 20px;
+      color: var(--mid);
+      align-self: flex-end;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .portfolio-card:hover .card-arrow {
+      color: var(--white);
+      transform: translate(4px, -4px);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 80vh;
+      padding-top: 0;
+    }
+
+    .contact-left {
+      padding: 100px 60px 100px 0;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-heading {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(48px, 6vw, 90px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .contact-item label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mid);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .contact-item a,
+    .contact-item span {
+      font-size: 14px;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .contact-item a:hover { border-color: var(--white); }
+
+    .contact-right {
+      padding: 100px 0 100px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-field label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 13px;
+      padding: 12px 0;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .form-field select option { background: var(--black); }
+
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      border-color: var(--white);
+    }
+
+    .form-field textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .form-submit {
+      padding: 16px 0;
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: none;
+      cursor: crosshair;
+      transition: opacity 0.2s;
+      margin-top: 8px;
+    }
+
+    .form-submit:hover { opacity: 0.85; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.18em;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      color: var(--mid);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links { gap: 24px; }
+      section { padding: 0 24px; }
+
+      #about { grid-template-columns: 1fr; }
+      .about-left { border-right: none; border-bottom: 1px solid var(--border); padding: 80px 0 60px; }
+      .about-right { padding: 60px 0 80px; }
+
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+      #contact { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--border); padding: 80px 0 60px; }
+      .contact-right { padding: 60px 0 80px; }
+
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+
+  <nav>
+    <a href="#home" class="nav-logo">ONYXX</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════════════════════════
+       HOME
+  ════════════════════════════ -->
+
+  <section id="home">
+    <div class="home-line"></div>
+    <div class="home-content">
+      <p class="home-tag fade-up">Business Solutions — Est. December 19 2025</p>
+      <h1 class="home-headline fade-up">
+        <span>BUILD</span>
+        <span class="outlined">BOLD.</span>
+        <span>SCALE</span>
+        <span>SMART.</span>
+      </h1>
+      <p class="home-sub fade-up">
+        ONYXX is a business solutions company delivering premium branding,
+        digital logistics, administrative systems, and AI integration
+        for companies ready to operate at a higher level.
+      </p>
+      <a href="#about" class="home-cta fade-up">Explore Our Services</a>
+    </div>
+
+```
+<!-- TICKER — edit the text between the spans -->
+<div class="home-ticker">
+  <span class="ticker-track">
+    BRANDING &nbsp;·&nbsp; AI INTEGRATION &nbsp;·&nbsp; DIGITAL LOGISTICS &nbsp;·&nbsp;
+    ADMIN SYSTEMS &nbsp;·&nbsp; CUSTOM PROGRAMS &nbsp;·&nbsp; BRAND STRATEGY &nbsp;·&nbsp;
+    BUSINESS SOLUTIONS &nbsp;·&nbsp; ONYXX &nbsp;·&nbsp;
+    BRANDING &nbsp;·&nbsp; AI INTEGRATION &nbsp;·&nbsp; DIGITAL LOGISTICS &nbsp;·&nbsp;
+    ADMIN SYSTEMS &nbsp;·&nbsp; CUSTOM PROGRAMS &nbsp;·&nbsp; BRAND STRATEGY &nbsp;·&nbsp;
+    BUSINESS SOLUTIONS &nbsp;·&nbsp; ONYXX &nbsp;·&nbsp;
+  </span>
+</div>
+```
+
+  </section>
+
+  <!-- ════════════════════════════
+       ABOUT
+  ════════════════════════════ -->
+
+  <section id="about">
+    <div class="about-left">
+      <p class="section-label">About ONYXX</p>
+      <h2 class="about-heading fade-up">We Build<br>Brands That<br>Mean<br>Business.</h2>
+      <!-- EDIT ABOUT TEXT BELOW -->
+      <div class="about-body fade-up">
+        <p>
+          ONYXX is a business solutions company built for brands that refuse to be ordinary.
+          We combine sharp creative strategy with operational precision —
+          giving businesses the identity, infrastructure, and intelligence to grow with confidence.
+        </p>
+        <p>
+          From crafting unforgettable brand identities to building custom AI programs that automate
+          and elevate how your business runs, ONYXX operates as a full-spectrum partner — not just a vendor.
+        </p>
+        <p>
+          We work with startups, established businesses, and creatives who demand more from
+          the people they work with. If that's you, let's talk.
+        </p>
+      </div>
+    </div>
+
+```
+<div class="about-right">
+  <p class="section-label">What We Do</p>
+  <!-- EDIT SERVICES BELOW -->
+  <ul class="services-list">
+    <li class="fade-up">
+      <span class="service-num">01</span>
+      <div class="service-info">
+        <h3>Branding</h3>
+        <p>Logo design, visual identity, brand guidelines, and strategy. We build brands that are immediately recognisable and built to last.</p>
+      </div>
+    </li>
+    <li class="fade-up">
+      <span class="service-num">02</span>
+      <div class="service-info">
+        <h3>Admin & Digital Logistics</h3>
+        <p>Streamlined admin systems, workflow design, document management, and digital operations that keep your business running efficiently.</p>
+      </div>
+    </li>
+    <li class="fade-up">
+      <span class="service-num">03</span>
+      <div class="service-info">
+        <h3>AI Integration</h3>
+        <p>Custom AI programs and integrations tailored to your business. Automate tasks, generate insights, and stay ahead of the curve.</p>
+      </div>
+    </li>
+    <li class="fade-up">
+      <span class="service-num">04</span>
+      <div class="service-info">
+        <h3>Custom Program Development</h3>
+        <p>Bespoke digital tools, internal platforms, and custom software built around exactly how your business operates.</p>
+      </div>
+    </li>
+  </ul>
+</div>
+```
+
+  </section>
+
+  <!-- ════════════════════════════
+       PORTFOLIO
+  ════════════════════════════ -->
+
+  <section id="portfolio">
+    <div class="portfolio-header">
+      <h2 class="portfolio-heading fade-up">Selected<br>Work.</h2>
+      <p class="portfolio-note">A selection of projects across our core disciplines.</p>
+    </div>
+
+```
+<div class="portfolio-grid">
+
+  <!-- EDIT EACH CARD: tag, title, desc -->
+  <div class="portfolio-card fade-up">
+    <div>
+      <p class="card-tag">Branding</p>
+      <h3 class="card-title">Visual Identity System</h3>
+      <p class="card-desc">Full brand identity design for a premium lifestyle brand — logo, type, colour, and guidelines.</p>
+    </div>
+    <span class="card-arrow">↗</span>
+  </div>
+
+  <div class="portfolio-card fade-up">
+    <div>
+      <p class="card-tag">AI Integration</p>
+      <h3 class="card-title">Internal AI Assistant</h3>
+      <p class="card-desc">Custom AI program built to handle client communication, data processing, and reporting automatically.</p>
+    </div>
+    <span class="card-arrow">↗</span>
+  </div>
+
+  <div class="portfolio-card fade-up">
+    <div>
+      <p class="card-tag">Digital Logistics</p>
+      <h3 class="card-title">Operations Overhaul</h3>
+      <p class="card-desc">End-to-end digital workflow restructure for a scaling company — from admin to delivery tracking.</p>
+    </div>
+    <span class="card-arrow">↗</span>
+  </div>
+
+  <div class="portfolio-card fade-up">
+    <div>
+      <p class="card-tag">Custom Development</p>
+      <h3 class="card-title">Business Hub Platform</h3>
+      <p class="card-desc">A bespoke internal management app with CRM, task tracking, finance, and partner collaboration modules.</p>
+    </div>
+    <span class="card-arrow">↗</span>
+  </div>
+
+  <div class="portfolio-card fade-up">
+    <div>
+      <p class="card-tag">Branding</p>
+      <h3 class="card-title">Campaign Identity</h3>
+      <p class="card-desc">Seasonal campaign branding for a retail client — art direction, digital assets, and rollout strategy.</p>
+    </div>
+    <span class="card-arrow">↗</span>
+  </div>
+
+  <div class="portfolio-card fade-up">
+    <div>
+      <p class="card-tag">Admin Systems</p>
+      <h3 class="card-title">Document & Process Design</h3>
+      <p class="card-desc">Standardised SOPs, branded templates, and admin systems built for a professional services firm.</p>
+    </div>
+    <span class="card-arrow">↗</span>
+  </div>
+
+</div>
+```
+
+  </section>
+
+  <!-- ════════════════════════════
+       CONTACT
+  ════════════════════════════ -->
+
+  <section id="contact">
+    <div class="contact-left">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="contact-heading fade-up">Let's<br>Work<br>Together.</h2>
+
+```
+  <!-- EDIT CONTACT DETAILS BELOW -->
+  <div class="contact-info">
+    <div class="contact-item">
+      <label>Email</label>
+      <a href="mailto:hello@onyxx.co">builtbyonyxx@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <label>Phone</label>
+      <a href="tel:+27000000000">+27 072 464 1594</a>
+    </div>
+    <div class="contact-item">
+      <label>Location</label>
+      <span>South Africa</span>
+    </div>
+    <div class="contact-item">
+      <label>Instagram</label>
+      <a href="#">@builtbyonyxx</a>
+    </div>
+  </div>
+</div>
+
+<div class="contact-right">
+  <p class="section-label">Send A Message</p>
+  <form class="contact-form" onsubmit="return false;">
+    <div class="form-field">
+      <label>Full Name</label>
+      <input type="text" placeholder="Your name" />
+    </div>
+    <div class="form-field">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com" />
+    </div>
+    <div class="form-field">
+      <label>Service</label>
+      <select>
+        <option value="">— Select a service —</option>
+        <option>Branding</option>
+        <option>Admin & Digital Logistics</option>
+        <option>AI Integration</option>
+        <option>Custom Program Development</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Message</label>
+      <textarea placeholder="Tell us about your project..."></textarea>
+    </div>
+    <button type="submit" class="form-submit">Send Message →</button>
+  </form>
+</div>
+```
+
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+
+  <footer>
+    <span class="footer-logo">ONYXX</span>
+    <p class="footer-copy">© 2025 ONYXX. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <!-- ─── SCROLL ANIMATION ─── -->
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
